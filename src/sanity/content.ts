@@ -9,6 +9,8 @@ import {
   SITE_SETTINGS_QUERY,
   HOME_PAGE_QUERY,
   ABOUT_PAGE_QUERY,
+  FAQS_QUERY,
+  MEDIA_SECTION_QUERY,
 } from "./queries";
 
 export type Step = { title: string; description: string };
@@ -100,6 +102,34 @@ export type AboutPageContent = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   heroImage?: any;
   values?: AboutValue[];
+};
+
+export type SanityFaq = {
+  _id: string;
+  question: string;
+  questionEn?: string;
+  answer: string;
+  answerEn?: string;
+};
+
+export type LinkedinPost = {
+  title: string;
+  titleEn?: string;
+  url: string;
+};
+
+export type MediaSectionContent = {
+  enabled?: boolean;
+  heading?: string;
+  headingEn?: string;
+  subtitle?: string;
+  subtitleEn?: string;
+  showName?: string;
+  showNameEn?: string;
+  quote?: string;
+  quoteEn?: string;
+  youtubeUrl?: string;
+  linkedinPosts?: LinkedinPost[];
 };
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
@@ -221,6 +251,24 @@ export async function getAboutPage(): Promise<AboutPageContent | null> {
   if (!isSanityConfigured) return null;
   try {
     return await client.fetch(ABOUT_PAGE_QUERY);
+  } catch {
+    return null;
+  }
+}
+
+export async function getFaqs(): Promise<SanityFaq[]> {
+  if (!isSanityConfigured) return [];
+  try {
+    return await client.fetch(FAQS_QUERY);
+  } catch {
+    return [];
+  }
+}
+
+export async function getMediaSection(): Promise<MediaSectionContent | null> {
+  if (!isSanityConfigured) return null;
+  try {
+    return await client.fetch(MEDIA_SECTION_QUERY);
   } catch {
     return null;
   }

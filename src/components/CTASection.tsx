@@ -1,30 +1,45 @@
 "use client";
 
-import { CalendarDays } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useBooking } from "./BookingProvider";
+import Reveal from "./Reveal";
 
 export default function CTASection() {
   const t = useTranslations("cta");
   const { open } = useBooking();
 
   return (
-    <section className="max-w-7xl mx-auto my-8 lg:my-12 bg-[rgba(212,160,68,0.05)] border border-[rgba(224,170,63,0.2)] rounded-2xl p-8 lg:p-16 flex flex-col lg:flex-row items-center justify-between gap-6">
-      <div className="flex flex-col items-center lg:items-start gap-4 text-center lg:text-start">
-        <h2 className="text-xl lg:text-3xl font-bold text-primary">
-          {t("heading")}
-        </h2>
-        <p className="text-sm lg:text-lg text-secondary-text max-w-md">
-          {t("subtitle")}
-        </p>
-      </div>
-      <button
-        onClick={() => open()}
-        className="shrink-0 flex items-center gap-3 bg-primary text-white font-bold text-base lg:text-xl px-10 py-4 rounded-xl shadow-lg hover:bg-[#003070] transition-colors"
-      >
-        <CalendarDays size={20} />
-        <span>{t("button")}</span>
-      </button>
+    <section className="bg-ink py-16 lg:py-24 px-6 lg:px-10">
+      <Reveal>
+        <div className="relative max-w-5xl mx-auto overflow-hidden rounded-sm">
+          {/* Gold gradient frame */}
+          <div className="absolute inset-0 bg-gradient-to-br from-gold/50 via-gold/10 to-gold/40 p-px rounded-sm pointer-events-none" />
+
+          <div className="relative m-px bg-abyss rounded-sm px-8 py-14 lg:px-20 lg:py-20 flex flex-col items-center gap-6 text-center overflow-hidden">
+            {/* Ambient gold glow */}
+            <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-gold/10 blur-3xl rounded-full pointer-events-none" />
+
+            <div className="gold-rule">
+              <span className="diamond" />
+            </div>
+
+            <h2 className="font-display text-[26px] lg:text-[40px] font-bold text-ivory leading-tight tracking-wide">
+              {t("heading")}
+            </h2>
+
+            <p className="text-[15px] lg:text-lg text-mist leading-8 max-w-xl">
+              {t("subtitle")}
+            </p>
+
+            <button
+              onClick={() => open()}
+              className="mt-2 bg-gold text-ink font-bold text-base lg:text-lg tracking-wide px-12 py-4 rounded-sm shadow-[0_0_36px_rgba(224,170,63,0.3)] hover:shadow-[0_0_56px_rgba(224,170,63,0.5)] hover:bg-gold-light transition-all duration-400"
+            >
+              {t("button")}
+            </button>
+          </div>
+        </div>
+      </Reveal>
     </section>
   );
 }

@@ -130,6 +130,32 @@ export const HOME_PAGE_QUERY = defineQuery(`
   }
 `);
 
+export const FAQS_QUERY = defineQuery(`
+  *[_type == "faqItem"] | order(order asc) {
+    _id,
+    question,
+    questionEn,
+    answer,
+    answerEn
+  }
+`);
+
+export const MEDIA_SECTION_QUERY = defineQuery(`
+  *[_type == "mediaSection"][0] {
+    enabled,
+    heading,
+    headingEn,
+    subtitle,
+    subtitleEn,
+    showName,
+    showNameEn,
+    quote,
+    quoteEn,
+    youtubeUrl,
+    linkedinPosts
+  }
+`);
+
 export const ABOUT_PAGE_QUERY = defineQuery(`
   *[_type == "aboutPage"][0] {
     heroTitle,

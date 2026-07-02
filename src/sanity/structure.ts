@@ -1,6 +1,11 @@
 import type { StructureResolver } from 'sanity/structure'
 
-const SINGLETON_TYPES = new Set(['siteSettings', 'homePage', 'aboutPage'])
+const SINGLETON_TYPES = new Set([
+  'siteSettings',
+  'homePage',
+  'aboutPage',
+  'mediaSection',
+])
 
 // https://www.sanity.io/docs/structure-builder-cheat-sheet
 export const structure: StructureResolver = (S) =>
@@ -19,6 +24,10 @@ export const structure: StructureResolver = (S) =>
         .title('صفحة من نحن')
         .id('aboutPage')
         .child(S.document().schemaType('aboutPage').documentId('aboutPage')),
+      S.listItem()
+        .title('الحضور الإعلامي')
+        .id('mediaSection')
+        .child(S.document().schemaType('mediaSection').documentId('mediaSection')),
       S.divider(),
       ...S.documentTypeListItems().filter(
         (item) => !SINGLETON_TYPES.has(item.getId() ?? '')

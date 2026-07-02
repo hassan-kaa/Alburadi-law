@@ -117,6 +117,18 @@
     "closeButton": "OK",
     "genericError": "Something went wrong."
   },
+  "faq": {
+    "badge": "FAQ",
+    "title": "Answers to what matters most"
+  },
+  "media": {
+    "badge": "Media Presence",
+    "title": "From the screen to the courtroom",
+    "subtitle": "Media appearances and legal insights by attorney Abdullah Al-Buradi, raising legal awareness.",
+    "videoTitle": "TV appearance",
+    "linkedinHeading": "From LinkedIn",
+    "followLinkedin": "Follow on LinkedIn"
+  },
   "footer": {
     "brandName": "Abdullah Al-Buradi",
     "brandTagline": "Attorneys & Legal Consultants",

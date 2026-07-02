@@ -4,8 +4,11 @@ import Footer from "@/components/Footer";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import CTASection from "@/components/CTASection";
 import StatsSection from "@/components/StatsSection";
+import PeopleSection from "@/components/PeopleSection";
 import HeroSection from "@/components/HeroSection";
 import ServicesSection from "@/components/ServicesSection";
+import MediaSection from "@/components/MediaSection";
+import FaqSection from "@/components/FaqSection";
 import { getHomePage, getTestimonials, DEFAULT_HOME_PAGE } from "@/sanity/content";
 import { urlFor } from "@/sanity/image";
 import { pick, type Locale } from "@/lib/locale";
@@ -24,7 +27,7 @@ export default async function HomePage({ params }: Props) {
   const home = homePage ?? DEFAULT_HOME_PAGE;
 
   return (
-    <div className="min-h-screen bg-gray-bg">
+    <div className="min-h-screen bg-ink">
       <Header />
       <HeroSection
         tag={pick(loc, home.heroTag ?? "", home.heroTagEn)}
@@ -43,6 +46,8 @@ export default async function HomePage({ params }: Props) {
       />
       <ServicesSection />
       <StatsSection />
+      <PeopleSection />
+      <MediaSection />
       <TestimonialsSection
         testimonials={testimonials.map((t) => ({
           _id: t._id,
@@ -52,6 +57,7 @@ export default async function HomePage({ params }: Props) {
           avatar: t.avatar ? urlFor(t.avatar).width(160).url() : undefined,
         }))}
       />
+      <FaqSection />
       <CTASection />
       <Footer />
     </div>

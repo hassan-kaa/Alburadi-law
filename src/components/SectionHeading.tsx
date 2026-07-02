@@ -3,30 +3,52 @@ import { Link } from "@/i18n/navigation";
 
 type SectionHeadingProps = {
   title: string;
+  eyebrow?: string;
   viewAllHref?: string;
   viewAllLabel?: string;
+  /** centered luxury layout (default) or start-aligned */
+  align?: "center" | "start";
 };
 
 export default function SectionHeading({
   title,
+  eyebrow,
   viewAllHref,
   viewAllLabel,
+  align = "center",
 }: SectionHeadingProps) {
+  const centered = align === "center";
+
   return (
-    <div className="flex items-center justify-between mb-6 lg:mb-10">
-      <div className="flex flex-col gap-1">
-        <h2 className="text-[22px] lg:text-[32px] font-bold text-primary leading-8 lg:leading-10 text-start">
+    <div
+      className={`flex ${
+        centered ? "flex-col items-center text-center" : "items-end justify-between"
+      } mb-10 lg:mb-14`}
+    >
+      <div
+        className={`flex flex-col gap-3 ${centered ? "items-center" : "items-start"}`}
+      >
+        {eyebrow && (
+          <span className="text-[11px] lg:text-xs font-bold text-gold tracking-[0.35em] uppercase">
+            {eyebrow}
+          </span>
+        )}
+        <h2 className="font-display text-[28px] lg:text-[40px] font-bold text-ivory leading-tight tracking-wide text-start">
           {title}
         </h2>
-        <div className="h-1 w-12 lg:w-20 bg-secondary rounded-full" />
+        <div className="gold-rule mt-1">
+          <span className="diamond" />
+        </div>
       </div>
       {viewAllHref && (
         <Link
           href={viewAllHref}
-          className="flex flex-row-reverse lg:hidden items-center gap-1 text-secondary font-bold text-xs leading-4"
+          className={`${
+            centered ? "mt-4" : ""
+          } flex items-center gap-1 text-gold font-bold text-xs tracking-widest hover:text-gold-light transition-colors`}
         >
-          <ChevronLeft size={12} />
           <span>{viewAllLabel}</span>
+          <ChevronLeft size={13} className="ltr:rotate-180" />
         </Link>
       )}
     </div>

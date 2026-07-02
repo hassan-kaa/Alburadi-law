@@ -2,8 +2,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
-import Image from "next/image";
-import { Link } from "@/i18n/navigation";
+import PageHero from "@/components/PageHero";
+import Reveal from "@/components/Reveal";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { getSiteSettings, getServices, DEFAULT_SITE_SETTINGS } from "@/sanity/content";
 import { pick, type Locale } from "@/lib/locale";
@@ -57,87 +57,66 @@ export default async function ContactPage({ params }: Props) {
   }));
 
   return (
-    <div className="min-h-screen bg-gray-bg">
+    <div className="min-h-screen bg-ink">
       <Header />
 
-      {/* ── HERO ─────────────────────────────────────────────────────────── */}
-      <section className="relative bg-primary overflow-hidden min-h-[40vh]">
-        <div className="absolute inset-0 opacity-30 pointer-events-none">
-          <Image
-            src="/bg.jpeg"
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-        </div>
-        <div className="relative z-10 py-12 px-6">
-          <div className="max-w-7xl mx-auto flex flex-col items-center gap-5">
-            <div className="bg-[rgba(224,170,63,0.2)] border border-[rgba(224,170,63,0.3)] rounded-full px-4 py-1">
-              <span className="text-xs font-bold text-secondary">
-                {t("badge")}
-              </span>
-            </div>
-            <h1 className="text-[36px] lg:text-[40px] font-black text-white text-center leading-[1.2] max-w-lg">
-              {t("pageTitle")}
-            </h1>
-            <p className="text-base lg:text-lg text-[#cbd5e1] text-center leading-7 lg:leading-8 max-w-lg">
-              {t("pageSubtitle")}
-            </p>
-            <div className="flex gap-3 items-center text-sm text-[#94a3b8]">
-              <Link href="/" className="hover:text-secondary transition-colors">
-                {tBreadcrumb("home")}
-              </Link>
-              <span>/</span>
-              <span className="text-secondary font-semibold">{t("badge")}</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow={t("badge")}
+        title={t("pageTitle")}
+        subtitle={t("pageSubtitle")}
+        breadcrumbs={[
+          { label: tBreadcrumb("home"), href: "/" },
+          { label: t("badge") },
+        ]}
+      />
 
-      {/* ── CONTACT CONTENT ──────────────────────────────────────────────── */}
-      <section className="px-6 lg:px-10 py-10 lg:py-20 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+      {/* Contact content */}
+      <section className="vignette py-20 lg:py-28">
+        <div className="px-6 lg:px-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
           {/* Contact details */}
-          <div className="flex flex-col gap-6">
-            <div className="flex flex-col gap-2">
-              <h2 className="text-2xl lg:text-3xl font-bold text-primary text-start">
-                {t("infoHeading")}
-              </h2>
-              <div className="h-1 w-12 bg-secondary rounded-full self-end" />
-            </div>
-            <p className="text-base text-secondary-text text-start leading-7">
-              {t("infoSubtitle")}
-            </p>
-            <div className="flex flex-col gap-4">
-              {contactDetails.map(({ icon: Icon, label, value, dir }) => (
-                <div
-                  key={label}
-                  className="bg-white border border-primary/20 rounded-xl px-6 py-4 flex items-center justify-end gap-4"
-                >
-                  <div className="flex flex-col gap-1 text-start flex-1">
-                    <span className="text-xs text-secondary-text font-medium">
-                      {label}
-                    </span>
-                    <span
-                      className="text-base font-semibold text-primary"
-                      dir={dir}
-                    >
-                      {value}
-                    </span>
+          <Reveal>
+            <div className="flex flex-col gap-7">
+              <div className="flex flex-col gap-3 items-start">
+                <h2 className="font-display text-[26px] lg:text-[32px] font-bold text-ivory tracking-wide text-start">
+                  {t("infoHeading")}
+                </h2>
+                <div className="h-px w-14 bg-gradient-to-r from-gold to-transparent" />
+              </div>
+              <p className="text-[15px] text-mist text-start leading-8">
+                {t("infoSubtitle")}
+              </p>
+              <div className="flex flex-col gap-4">
+                {contactDetails.map(({ icon: Icon, label, value, dir }) => (
+                  <div
+                    key={label}
+                    className="bg-navy/40 hairline rounded-sm px-6 py-5 flex items-center gap-5 transition-all duration-500 hover:border-gold/40"
+                  >
+                    <div className="w-12 h-12 rounded-sm border border-gold/30 bg-gold/5 flex items-center justify-center shrink-0">
+                      <Icon size={20} className="text-gold" />
+                    </div>
+                    <div className="flex flex-col gap-1 text-start flex-1">
+                      <span className="text-[11px] text-mist tracking-[0.2em] uppercase">
+                        {label}
+                      </span>
+                      <span className="text-[15px] font-semibold text-ivory" dir={dir}>
+                        {value}
+                      </span>
+                    </div>
                   </div>
-                  <div className="bg-secondary/10 rounded-lg p-3 shrink-0">
-                    <Icon size={22} className="text-secondary" />
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
+          </Reveal>
 
-          {/* Contact form — client component */}
-          <div className="bg-white border border-primary/20 rounded-2xl p-6 lg:p-8">
-            <ContactForm services={serviceOptions} />
-          </div>
+          {/* Contact form */}
+          <Reveal delay={150}>
+            <div className="relative rounded-sm overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-br from-gold/40 via-gold/10 to-gold/30 pointer-events-none" />
+              <div className="relative m-px bg-abyss rounded-sm p-7 lg:p-10">
+                <ContactForm services={serviceOptions} />
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 

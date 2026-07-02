@@ -9,6 +9,9 @@ export type ServiceOption = { label: string; value: string };
 
 type Props = { services: ServiceOption[] };
 
+const inputClasses =
+  "w-full bg-ink/60 border border-gold/20 rounded-sm px-4 py-3 text-start text-base text-ivory placeholder:text-mist/50 focus:outline-none focus:border-gold/70 focus:bg-ink/80 transition-all duration-300";
+
 export default function ContactForm({ services }: Props) {
   const t = useTranslations("contactForm");
   const [form, setForm] = useState({
@@ -44,14 +47,14 @@ export default function ContactForm({ services }: Props) {
 
   if (success) {
     return (
-      <div className="flex flex-col items-center gap-4 py-16 text-center">
-        <div className="bg-green-50 rounded-full p-5">
-          <CheckCircle size={52} className="text-green-500" />
+      <div className="flex flex-col items-center gap-5 py-16 text-center">
+        <div className="w-24 h-24 rounded-full border border-gold/40 bg-gold/10 flex items-center justify-center">
+          <CheckCircle size={44} className="text-gold" />
         </div>
-        <h3 className="text-2xl font-bold text-primary">
+        <h3 className="font-display text-2xl font-bold text-ivory tracking-wide">
           {t("successTitle")}
         </h3>
-        <p className="text-base text-secondary-text max-w-sm">
+        <p className="text-[15px] text-mist max-w-sm leading-7">
           {t("successSubtitle")}
         </p>
       </div>
@@ -59,17 +62,17 @@ export default function ContactForm({ services }: Props) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <div className="flex flex-col gap-2">
-        <h2 className="text-2xl lg:text-3xl font-bold text-primary text-start">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+      <div className="flex flex-col gap-3 items-start">
+        <h2 className="font-display text-[26px] lg:text-[32px] font-bold text-ivory tracking-wide text-start">
           {t("heading")}
         </h2>
-        <div className="h-1 w-12 bg-secondary rounded-full self-end" />
+        <div className="h-px w-14 bg-gradient-to-r from-gold to-transparent" />
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <label className="text-sm font-semibold text-primary text-start">
-          {t("nameLabel")} <span className="text-tertiary">*</span>
+      <div className="flex flex-col gap-2">
+        <label className="text-[13px] font-semibold text-ivory/90 tracking-wide text-start">
+          {t("nameLabel")} <span className="text-gold">*</span>
         </label>
         <input
           name="name"
@@ -78,13 +81,13 @@ export default function ContactForm({ services }: Props) {
           onChange={handleChange}
           placeholder={t("namePlaceholder")}
           required
-          className="w-full border border-primary/20 rounded-lg px-4 py-3 text-start text-base text-primary placeholder:text-secondary-text/60 focus:outline-none focus:border-secondary transition-colors"
+          className={inputClasses}
         />
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <label className="text-sm font-semibold text-primary text-start">
-          {t("phoneLabel")} <span className="text-tertiary">*</span>
+      <div className="flex flex-col gap-2">
+        <label className="text-[13px] font-semibold text-ivory/90 tracking-wide text-start">
+          {t("phoneLabel")} <span className="text-gold">*</span>
         </label>
         <input
           name="phone"
@@ -94,19 +97,19 @@ export default function ContactForm({ services }: Props) {
           placeholder="+966 5XX XXX XXX"
           required
           dir="ltr"
-          className="w-full border border-primary/20 rounded-lg px-4 py-3 text-start text-base text-primary placeholder:text-secondary-text/60 focus:outline-none focus:border-secondary transition-colors"
+          className={inputClasses}
         />
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <label className="text-sm font-semibold text-primary text-start">
+      <div className="flex flex-col gap-2">
+        <label className="text-[13px] font-semibold text-ivory/90 tracking-wide text-start">
           {t("serviceLabel")}
         </label>
         <select
           name="serviceType"
           value={form.serviceType}
           onChange={handleChange}
-          className="w-full border border-primary/20 rounded-lg px-4 py-3 text-start text-base text-primary focus:outline-none focus:border-secondary transition-colors bg-white"
+          className={`${inputClasses} appearance-none cursor-pointer [&>option]:bg-ink [&>option]:text-ivory`}
         >
           <option value="">{t("servicePlaceholder")}</option>
           {services.map((opt) => (
@@ -118,8 +121,8 @@ export default function ContactForm({ services }: Props) {
         </select>
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <label className="text-sm font-semibold text-primary text-start">
+      <div className="flex flex-col gap-2">
+        <label className="text-[13px] font-semibold text-ivory/90 tracking-wide text-start">
           {t("messageLabel")}
         </label>
         <textarea
@@ -128,12 +131,12 @@ export default function ContactForm({ services }: Props) {
           onChange={handleChange}
           rows={4}
           placeholder={t("messagePlaceholder")}
-          className="w-full border border-primary/20 rounded-lg px-4 py-3 text-start text-base text-primary placeholder:text-secondary-text/60 focus:outline-none focus:border-secondary transition-colors resize-none"
+          className={`${inputClasses} resize-none`}
         />
       </div>
 
       {error && (
-        <p className="text-sm text-tertiary text-start bg-red-50 rounded-lg px-4 py-2">
+        <p className="text-sm text-[#d46b6d] text-start border border-tertiary/30 bg-tertiary/10 rounded-sm px-4 py-2.5">
           {error}
         </p>
       )}
@@ -141,7 +144,7 @@ export default function ContactForm({ services }: Props) {
       <button
         type="submit"
         disabled={loading}
-        className="flex items-center justify-center gap-2 bg-primary text-white font-bold text-base py-3 rounded-lg shadow-lg hover:bg-[#003070] transition-colors mt-1 disabled:opacity-60 disabled:cursor-not-allowed"
+        className="flex items-center justify-center gap-2.5 bg-gold text-ink font-bold text-base tracking-wide py-3.5 rounded-sm shadow-[0_0_28px_rgba(224,170,63,0.2)] hover:shadow-[0_0_40px_rgba(224,170,63,0.4)] hover:bg-gold-light transition-all duration-400 mt-1 disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {loading ? (
           <Loader2 size={20} className="animate-spin" />

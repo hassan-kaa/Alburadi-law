@@ -17,11 +17,11 @@ const SOCIAL_ICONS: Record<string, LucideIcon> = {
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-1  shrink-0">
-      <span className="text-xl font-bold text-white leading-7.5">
+    <div className="flex flex-col gap-2.5 shrink-0">
+      <span className="font-display text-lg font-bold text-ivory tracking-wide">
         {children}
       </span>
-      <div className="h-1 w-10 bg-[#d4a044] rounded-full" />
+      <div className="h-px w-12 bg-gradient-to-r from-gold to-transparent" />
     </div>
   );
 }
@@ -38,36 +38,34 @@ export default async function Footer() {
   const loc = locale as Locale;
 
   return (
-    <footer className="bg-primary border-t border-[#1e293b]">
-      <div className="px-6 pt-8 pb-8 lg:px-6 lg:pt-8 lg:pb-8 max-w-7xl mx-auto">
-        {/* Main grid — desktop 4-col, mobile single col */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12 pb-6 lg:pb-8">
-          {/* Column 1 (rightmost in RTL): Brand */}
-          <div className="flex flex-col gap-4 ">
-            {/* Logo + name */}
-            <div className="flex flex-row-reverse justify-end
-             gap-3">
-              <div className="flex flex-col gap-1 ">
-                <span className="text-xl font-bold text-white leading-7.5 whitespace-nowrap">
+    <footer className="bg-ink relative">
+      {/* Gold filament */}
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
+
+      <div className="px-6 pt-16 pb-8 lg:px-10 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-10 lg:gap-12 pb-12">
+          {/* Brand */}
+          <div className="flex flex-col gap-5">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-sm overflow-hidden shrink-0 relative ring-1 ring-gold/30">
+                <Image src={logoUrl} alt="logo" fill sizes="48px" className="object-cover" />
+              </div>
+              <div className="flex flex-col gap-1">
+                <span className="font-display text-lg font-bold text-ivory leading-tight whitespace-nowrap tracking-wide">
                   {t("brandName")}
                 </span>
-                <span className="text-xs text-secondary leading-4.5">
+                <span className="text-[11px] text-gold tracking-[0.2em] leading-tight">
                   {t("brandTagline")}
                 </span>
               </div>
-              <div className="w-12 h-12 rounded-lg overflow-hidden shrink-0 relative">
-                <Image src={logoUrl} alt="logo" fill sizes="48px" className="object-cover" />
-              </div>
             </div>
 
-            {/* Description */}
-            <p className="text-[#94a3b8] text-base text-start leading-7">
+            <p className="text-mist text-[15px] text-start leading-7">
               {pick(loc, s.footerDescription ?? "", s.footerDescriptionEn)}
             </p>
 
-            {/* Social links */}
             {s.socialLinks && s.socialLinks.length > 0 && (
-              <div className="flex gap-4 items-center">
+              <div className="flex gap-3 items-center">
                 {s.socialLinks.map(({ platform, url }) => {
                   const Icon = SOCIAL_ICONS[platform] ?? Globe;
                   return (
@@ -77,9 +75,9 @@ export default async function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={platform}
-                      className="w-11 h-11 rounded-full bg-white/5 hover:bg-white/10 transition-colors flex items-center justify-center"
+                      className="w-10 h-10 rounded-sm border border-gold/20 hover:border-gold/60 hover:bg-gold/10 transition-all duration-300 flex items-center justify-center"
                     >
-                      <Icon size={18} className="text-secondary" />
+                      <Icon size={16} className="text-gold" />
                     </a>
                   );
                 })}
@@ -87,10 +85,10 @@ export default async function Footer() {
             )}
           </div>
 
-          {/* Column 2: quick links */}
-          <div className="flex flex-col gap-4 ">
+          {/* Quick links */}
+          <div className="flex flex-col gap-6">
             <SectionTitle>{t("quickLinksTitle")}</SectionTitle>
-            <ul className="flex flex-col gap-4 ">
+            <ul className="flex flex-col gap-3.5">
               {[
                 { label: t("servicesTitle"), href: "/services" },
                 { label: t("contactTitle"), href: "/contact" },
@@ -98,7 +96,7 @@ export default async function Footer() {
                 <li key={href}>
                   <Link
                     href={href}
-                    className="text-[#94a3b8] text-base leading-7 hover:text-secondary transition-colors"
+                    className="text-mist text-[15px] leading-7 hover:text-gold-light transition-colors duration-300"
                   >
                     {label}
                   </Link>
@@ -107,15 +105,15 @@ export default async function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: services */}
-          <div className="flex flex-col gap-4 ">
+          {/* Services */}
+          <div className="flex flex-col gap-6">
             <SectionTitle>{t("servicesTitle")}</SectionTitle>
-            <ul className="flex flex-col gap-4 ">
+            <ul className="flex flex-col gap-3.5">
               {services.map((service) => (
                 <li key={service._id}>
                   <Link
                     href={`/services/${service.slug}`}
-                    className="text-[#94a3b8] text-base leading-7 hover:text-secondary transition-colors"
+                    className="text-mist text-[15px] leading-7 hover:text-gold-light transition-colors duration-300"
                   >
                     {pick(loc, service.title, service.titleEn)}
                   </Link>
@@ -124,46 +122,46 @@ export default async function Footer() {
             </ul>
           </div>
 
-          {/* Column 4 (leftmost in RTL): contact */}
-          <div className="flex flex-col gap-4 ">
+          {/* Contact */}
+          <div className="flex flex-col gap-6">
             <SectionTitle>{t("contactTitle")}</SectionTitle>
-            <ul className="flex flex-col gap-4  w-full">
-              <li className="flex flex-row-reverse items-center gap-3 justify-end w-full">
-                <span className="text-[#94a3b8] text-base text-start leading-7">
+            <ul className="flex flex-col gap-4 w-full">
+              <li className="flex items-start gap-3">
+                <MapPin size={16} className="text-gold shrink-0 mt-1.5" />
+                <span className="text-mist text-[15px] text-start leading-7">
                   {pick(loc, s.address, s.addressEn)}
                 </span>
-                <MapPin size={16} className="text-secondary shrink-0" />
               </li>
-              <li className="flex flex-row-reverse items-center gap-3 justify-end w-full">
-                <span className="text-[#94a3b8] text-base leading-7" dir="ltr">
+              <li className="flex items-center gap-3">
+                <Phone size={16} className="text-gold shrink-0" />
+                <span className="text-mist text-[15px] leading-7" dir="ltr">
                   {s.phone}
                 </span>
-                <Phone size={16} className="text-secondary shrink-0" />
               </li>
-              <li className="flex flex-row-reverse items-center gap-3 justify-end w-full">
-                <span className="text-[#94a3b8] text-base leading-7" dir="ltr">
+              <li className="flex items-center gap-3">
+                <Mail size={16} className="text-gold shrink-0" />
+                <span className="text-mist text-[15px] leading-7" dir="ltr">
                   {s.email}
                 </span>
-                <Mail size={16} className="text-secondary shrink-0" />
               </li>
             </ul>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-[#1e293b] pt-4 flex flex-col lg:flex-row items-center justify-between gap-3">
+        <div className="hairline-t pt-6 flex flex-col lg:flex-row items-center justify-between gap-3">
           <div className="flex gap-6">
             {[t("termsOfUse"), t("privacyPolicy")].map((item) => (
               <Link
                 key={item}
                 href="#"
-                className="text-secondary-text text-sm leading-5.5 hover:text-[#94a3b8] transition-colors"
+                className="text-mist/60 text-[13px] tracking-wide hover:text-gold-light transition-colors duration-300"
               >
                 {item}
               </Link>
             ))}
           </div>
-          <p className="text-secondary-text text-sm leading-5.5 text-center">
+          <p className="text-mist/60 text-[13px] tracking-wide text-center">
             © {new Date().getFullYear()} {t("copyright")}
           </p>
         </div>

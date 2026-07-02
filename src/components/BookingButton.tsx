@@ -22,8 +22,8 @@ export default function BookingButton({
 
   const sizeClasses = {
     sm: "text-sm px-6 py-2.5",
-    md: "text-base px-8 py-3",
-    lg: "text-base lg:text-xl px-10 py-4",
+    md: "text-base px-8 py-3.5",
+    lg: "text-base lg:text-lg px-10 py-4",
   };
 
   return (
@@ -31,7 +31,7 @@ export default function BookingButton({
       onClick={() => open(serviceType)}
       className={
         className ??
-        `shrink-0 flex items-center gap-2 bg-primary text-white font-bold rounded-xl shadow-lg hover:bg-[#003070] transition-colors ${sizeClasses[size]}`
+        `relative shrink-0 flex items-center gap-2.5 bg-gold text-ink font-bold tracking-wide rounded-sm shadow-[0_0_36px_rgba(224,170,63,0.25)] hover:shadow-[0_0_48px_rgba(224,170,63,0.45)] hover:bg-gold-light transition-all duration-400 ${sizeClasses[size]}`
       }
     >
       <CalendarDays size={size === "lg" ? 22 : 20} />

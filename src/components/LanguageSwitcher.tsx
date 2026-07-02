@@ -17,7 +17,7 @@ export default function LanguageSwitcher({ className }: { className?: string }) 
       onClick={() => router.replace(pathname, { locale: nextLocale })}
       className={
         className ??
-        "flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-secondary transition-colors"
+        "flex items-center gap-1.5 text-sm font-semibold text-ivory/80 hover:text-gold transition-colors duration-300"
       }
       aria-label="Switch language"
     >

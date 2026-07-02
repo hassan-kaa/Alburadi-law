@@ -9,6 +9,8 @@ import testimonial from './testimonial'
 import siteSettings from './siteSettings'
 import homePage from './homePage'
 import aboutPage from './aboutPage'
+import faqItem from './faqItem'
+import mediaSection from './mediaSection'
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -21,5 +23,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     siteSettings,
     homePage,
     aboutPage,
+    faqItem,
+    mediaSection,
   ],
 }

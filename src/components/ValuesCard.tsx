@@ -4,27 +4,20 @@ type ValuesCardProps = {
   title: string;
   body: string;
   icon: LucideIcon;
-  iconBg: string;
 };
 
-export default function ValuesCard({
-  title,
-  body,
-  icon: Icon,
-  iconBg,
-}: ValuesCardProps) {
+export default function ValuesCard({ title, body, icon: Icon }: ValuesCardProps) {
   return (
-    <div className="backdrop-blur-[10px] bg-white/10 border border-white/20 rounded-2xl p-6.25 flex flex-col gap-3 flex-1">
-      <div className="flex items-center gap-3 shrink-0">
-        <div className={`${iconBg} rounded-lg p-2 shrink-0`}>
-          <Icon size={24} className="block lg:hidden text-white" />
-          <Icon size={48} className="hidden lg:block text-white" />
+    <div className="group bg-navy/40 hairline rounded-sm p-7 lg:p-9 flex flex-col gap-5 flex-1 transition-all duration-500 hover:border-gold/50 hover:bg-navy/70">
+      <div className="flex items-center gap-4">
+        <div className="w-14 h-14 rounded-sm border border-gold/30 bg-gold/5 flex items-center justify-center shrink-0 group-hover:border-gold/70 group-hover:bg-gold/10 transition-all duration-500">
+          <Icon size={26} className="text-gold" />
         </div>
-        <span className="text-base lg:text-[20px] font-bold text-white leading-5 lg:leading-7.5">
+        <span className="font-display text-xl lg:text-[24px] font-bold text-ivory leading-snug tracking-wide">
           {title}
         </span>
       </div>
-      <p className="text-base lg:text-lg text-gray-bg text-start leading-6.25 lg:leading-7.5 w-full">
+      <p className="text-[15px] lg:text-base text-mist text-start leading-7 lg:leading-8 w-full">
         {body}
       </p>
     </div>

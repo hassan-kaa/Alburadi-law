@@ -25,6 +25,12 @@ type FormState = {
   message: string;
 };
 
+const inputClasses =
+  "w-full bg-ink/60 border border-gold/20 rounded-sm px-4 py-3 text-start text-base text-ivory placeholder:text-mist/50 focus:outline-none focus:border-gold/70 focus:bg-ink/80 transition-all duration-300";
+
+const labelClasses =
+  "text-[13px] font-semibold text-ivory/90 tracking-wide text-start";
+
 function toISODate(d: Date): string {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, "0");
@@ -172,246 +178,245 @@ export default function BookingModal({ isOpen, onClose, defaultService, services
       aria-modal="true"
     >
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
 
       {/* Panel */}
-      <div className="relative z-10 bg-white w-full lg:max-w-lg lg:rounded-2xl rounded-t-2xl shadow-2xl max-h-[92dvh] overflow-y-auto flex flex-col">
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 pt-6 pb-4 border-b border-primary/10 shrink-0">
-          {step === "datetime" ? (
-            <button
-              onClick={() => setStep("details")}
-              className="text-secondary-text hover:text-primary transition-colors p-1 rounded-lg"
-              aria-label="back"
-            >
-              <BackIcon size={22} />
-            </button>
-          ) : (
-            <button
-              onClick={onClose}
-              className="text-secondary-text hover:text-primary transition-colors p-1 rounded-lg"
-              aria-label="close"
-            >
-              <X size={22} />
-            </button>
-          )}
-          <div className="flex flex-col items-end gap-0.5">
-            <span className="text-lg font-bold text-primary leading-tight">
-              {t("title")}
-            </span>
-            <span className="text-xs text-secondary-text">
-              {step === "details" && t("step1Subtitle")}
-              {step === "datetime" && t("step2Subtitle")}
-              {step === "success" && t("confirmedSubtitle")}
-            </span>
-          </div>
-          <div className="bg-secondary/10 rounded-xl p-2">
-            <CalendarDays size={22} className="text-secondary" />
-          </div>
-        </div>
+      <div className="relative z-10 w-full lg:max-w-lg max-h-[92dvh] flex flex-col lg:rounded-sm rounded-t-md overflow-hidden">
+        {/* Gold gradient frame */}
+        <div className="absolute inset-0 bg-gradient-to-br from-gold/50 via-gold/15 to-gold/40 pointer-events-none" />
 
-        {/* Body */}
-        <div className="px-6 py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] flex-1">
-          {step === "success" ? (
-            <div className="flex flex-col items-center gap-4 py-8 text-center">
-              <div className="bg-green-50 rounded-full p-4">
-                <CheckCircle size={48} className="text-green-500" />
-              </div>
-              <h3 className="text-xl font-bold text-primary">{t("successTitle")}</h3>
-              <p className="text-base text-secondary-text max-w-xs">
-                {t("successSubtitle")}
-              </p>
+        <div className="relative m-px bg-abyss flex flex-col overflow-y-auto lg:rounded-sm rounded-t-md">
+          {/* Header */}
+          <div className="flex items-center justify-between px-6 pt-6 pb-4 hairline-b shrink-0">
+            {step === "datetime" ? (
+              <button
+                onClick={() => setStep("details")}
+                className="text-mist hover:text-gold transition-colors p-1"
+                aria-label="back"
+              >
+                <BackIcon size={22} />
+              </button>
+            ) : (
               <button
                 onClick={onClose}
-                className="mt-2 bg-primary text-white font-bold text-base px-10 py-3 rounded-xl hover:bg-[#003070] transition-colors"
+                className="text-mist hover:text-gold transition-colors p-1"
+                aria-label="close"
               >
-                {t("closeButton")}
+                <X size={22} />
               </button>
+            )}
+            <div className="flex flex-col items-end gap-1">
+              <span className="font-display text-lg font-bold text-ivory leading-tight tracking-wide">
+                {t("title")}
+              </span>
+              <span className="text-[11px] text-gold tracking-[0.15em] uppercase">
+                {step === "details" && t("step1Subtitle")}
+                {step === "datetime" && t("step2Subtitle")}
+                {step === "success" && t("confirmedSubtitle")}
+              </span>
             </div>
-          ) : step === "details" ? (
-            <form onSubmit={goToDatetime} className="flex flex-col gap-4">
-              <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-primary text-start">
-                  {t("nameLabel")} <span className="text-tertiary">*</span>
-                </label>
-                <input
-                  name="name"
-                  type="text"
-                  value={form.name}
-                  onChange={handleChange}
-                  placeholder={t("namePlaceholder")}
-                  required
-                  className="w-full border border-primary/20 rounded-lg px-4 py-3 text-start text-base text-primary placeholder:text-secondary-text/60 focus:outline-none focus:border-secondary transition-colors"
-                />
-              </div>
+            <div className="w-11 h-11 rounded-sm border border-gold/30 bg-gold/5 flex items-center justify-center">
+              <CalendarDays size={20} className="text-gold" />
+            </div>
+          </div>
 
-              <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-primary text-start">
-                  {t("phoneLabel")} <span className="text-tertiary">*</span>
-                </label>
-                <input
-                  name="phone"
-                  type="tel"
-                  value={form.phone}
-                  onChange={handleChange}
-                  placeholder="+966 5XX XXX XXX"
-                  required
-                  dir="ltr"
-                  className="w-full border border-primary/20 rounded-lg px-4 py-3 text-start text-base text-primary placeholder:text-secondary-text/60 focus:outline-none focus:border-secondary transition-colors"
-                />
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-primary text-start">
-                  {t("emailLabel")}
-                </label>
-                <input
-                  name="email"
-                  type="email"
-                  value={form.email}
-                  onChange={handleChange}
-                  placeholder={t("emailPlaceholder")}
-                  dir="ltr"
-                  className="w-full border border-primary/20 rounded-lg px-4 py-3 text-start text-base text-primary placeholder:text-secondary-text/60 focus:outline-none focus:border-secondary transition-colors"
-                />
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-primary text-start">
-                  {t("serviceLabel")} <span className="text-tertiary">*</span>
-                </label>
-                <select
-                  name="serviceType"
-                  value={form.serviceType}
-                  onChange={handleChange}
-                  required
-                  className="w-full border border-primary/20 rounded-lg px-4 py-3 text-start text-base text-primary focus:outline-none focus:border-secondary transition-colors bg-white"
-                >
-                  <option value="">{t("servicePlaceholder")}</option>
-                  {services.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-primary text-start">
-                  {t("messageLabel")}
-                </label>
-                <textarea
-                  name="message"
-                  value={form.message}
-                  onChange={handleChange}
-                  rows={3}
-                  placeholder={t("messagePlaceholder")}
-                  className="w-full border border-primary/20 rounded-lg px-4 py-3 text-start text-base text-primary placeholder:text-secondary-text/60 focus:outline-none focus:border-secondary transition-colors resize-none"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="flex items-center justify-center gap-2 bg-primary text-white font-bold text-base py-3.5 rounded-xl shadow-lg hover:bg-[#003070] transition-colors mt-1"
-              >
-                <span>{t("nextButton")}</span>
-              </button>
-            </form>
-          ) : (
-            <div className="flex flex-col gap-5">
-              {/* Date picker */}
-              <div className="flex flex-col gap-2">
-                <label className="text-sm font-semibold text-primary text-start">
-                  {t("chooseDateLabel")}
-                </label>
-                <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
-                  {days.map((d) => {
-                    const iso = toISODate(d);
-                    const isSelected = selectedDate === iso;
-                    return (
-                      <button
-                        key={iso}
-                        type="button"
-                        onClick={() => setSelectedDate(iso)}
-                        className={`shrink-0 flex flex-col items-center gap-0.5 rounded-lg px-3 py-2 min-w-[60px] border transition-colors ${
-                          isSelected
-                            ? "bg-primary border-primary text-white"
-                            : "bg-white border-primary/20 text-primary hover:border-secondary"
-                        }`}
-                      >
-                        <span className="text-[11px] font-medium">
-                          {d.toLocaleDateString(locale === "ar" ? "ar-SA" : "en-US", {
-                            weekday: "short",
-                          })}
-                        </span>
-                        <span className="text-base font-bold">{d.getDate()}</span>
-                      </button>
-                    );
-                  })}
+          {/* Body */}
+          <div className="px-6 py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] flex-1">
+            {step === "success" ? (
+              <div className="flex flex-col items-center gap-5 py-8 text-center">
+                <div className="w-24 h-24 rounded-full border border-gold/40 bg-gold/10 flex items-center justify-center">
+                  <CheckCircle size={44} className="text-gold" />
                 </div>
+                <h3 className="font-display text-xl font-bold text-ivory tracking-wide">
+                  {t("successTitle")}
+                </h3>
+                <p className="text-[15px] text-mist max-w-xs leading-7">
+                  {t("successSubtitle")}
+                </p>
+                <button
+                  onClick={onClose}
+                  className="mt-2 bg-gold text-ink font-bold text-base tracking-wide px-12 py-3 rounded-sm hover:bg-gold-light transition-colors duration-300"
+                >
+                  {t("closeButton")}
+                </button>
               </div>
-
-              {/* Time slots */}
-              {selectedDate && (
+            ) : step === "details" ? (
+              <form onSubmit={goToDatetime} className="flex flex-col gap-4">
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm font-semibold text-primary text-start">
-                    {t("chooseTimeLabel")}
+                  <label className={labelClasses}>
+                    {t("nameLabel")} <span className="text-gold">*</span>
                   </label>
-                  {slotsLoading ? (
-                    <div className="flex justify-center py-6">
-                      <Loader2 size={24} className="animate-spin text-secondary" />
-                    </div>
-                  ) : slots.length === 0 ? (
-                    <p className="text-sm text-secondary-text text-center py-6">
-                      {t("noSlotsMessage")}
-                    </p>
-                  ) : (
-                    <div className="grid grid-cols-3 gap-2">
-                      {slots.map((slot) => (
+                  <input
+                    name="name"
+                    type="text"
+                    value={form.name}
+                    onChange={handleChange}
+                    placeholder={t("namePlaceholder")}
+                    required
+                    className={inputClasses}
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label className={labelClasses}>
+                    {t("phoneLabel")} <span className="text-gold">*</span>
+                  </label>
+                  <input
+                    name="phone"
+                    type="tel"
+                    value={form.phone}
+                    onChange={handleChange}
+                    placeholder="+966 5XX XXX XXX"
+                    required
+                    dir="ltr"
+                    className={inputClasses}
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label className={labelClasses}>{t("emailLabel")}</label>
+                  <input
+                    name="email"
+                    type="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    placeholder={t("emailPlaceholder")}
+                    dir="ltr"
+                    className={inputClasses}
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label className={labelClasses}>
+                    {t("serviceLabel")} <span className="text-gold">*</span>
+                  </label>
+                  <select
+                    name="serviceType"
+                    value={form.serviceType}
+                    onChange={handleChange}
+                    required
+                    className={`${inputClasses} appearance-none cursor-pointer [&>option]:bg-ink [&>option]:text-ivory`}
+                  >
+                    <option value="">{t("servicePlaceholder")}</option>
+                    {services.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label className={labelClasses}>{t("messageLabel")}</label>
+                  <textarea
+                    name="message"
+                    value={form.message}
+                    onChange={handleChange}
+                    rows={3}
+                    placeholder={t("messagePlaceholder")}
+                    className={`${inputClasses} resize-none`}
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="flex items-center justify-center gap-2 bg-gold text-ink font-bold text-base tracking-wide py-3.5 rounded-sm shadow-[0_0_28px_rgba(224,170,63,0.2)] hover:shadow-[0_0_40px_rgba(224,170,63,0.4)] hover:bg-gold-light transition-all duration-400 mt-1"
+                >
+                  <span>{t("nextButton")}</span>
+                </button>
+              </form>
+            ) : (
+              <div className="flex flex-col gap-5">
+                {/* Date picker */}
+                <div className="flex flex-col gap-2.5">
+                  <label className={labelClasses}>{t("chooseDateLabel")}</label>
+                  <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+                    {days.map((d) => {
+                      const iso = toISODate(d);
+                      const isSelected = selectedDate === iso;
+                      return (
                         <button
-                          key={slot}
+                          key={iso}
                           type="button"
-                          onClick={() => setSelectedTime(slot)}
-                          dir="ltr"
-                          className={`rounded-lg py-2.5 text-sm font-semibold border transition-colors ${
-                            selectedTime === slot
-                              ? "bg-secondary border-secondary text-primary"
-                              : "bg-white border-primary/20 text-primary hover:border-secondary"
+                          onClick={() => setSelectedDate(iso)}
+                          className={`shrink-0 flex flex-col items-center gap-0.5 rounded-sm px-3 py-2 min-w-[60px] border transition-all duration-300 ${
+                            isSelected
+                              ? "bg-gold border-gold text-ink shadow-[0_0_20px_rgba(224,170,63,0.3)]"
+                              : "bg-ink/60 border-gold/20 text-ivory hover:border-gold/60"
                           }`}
                         >
-                          {slot}
+                          <span className="text-[11px] font-medium">
+                            {d.toLocaleDateString(locale === "ar" ? "ar-SA" : "en-US", {
+                              weekday: "short",
+                            })}
+                          </span>
+                          <span className="text-base font-bold">{d.getDate()}</span>
                         </button>
-                      ))}
-                    </div>
-                  )}
+                      );
+                    })}
+                  </div>
                 </div>
-              )}
 
-              {error && (
-                <p className="text-sm text-tertiary text-start bg-red-50 rounded-lg px-4 py-2">
-                  {error}
-                </p>
-              )}
-
-              <button
-                type="button"
-                onClick={handleConfirm}
-                disabled={loading || !selectedDate || !selectedTime}
-                className="flex items-center justify-center gap-2 bg-primary text-white font-bold text-base py-3.5 rounded-xl shadow-lg hover:bg-[#003070] transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-1"
-              >
-                {loading ? (
-                  <Loader2 size={20} className="animate-spin" />
-                ) : (
-                  <CalendarDays size={20} />
+                {/* Time slots */}
+                {selectedDate && (
+                  <div className="flex flex-col gap-2.5">
+                    <label className={labelClasses}>{t("chooseTimeLabel")}</label>
+                    {slotsLoading ? (
+                      <div className="flex justify-center py-6">
+                        <Loader2 size={24} className="animate-spin text-gold" />
+                      </div>
+                    ) : slots.length === 0 ? (
+                      <p className="text-sm text-mist text-center py-6">
+                        {t("noSlotsMessage")}
+                      </p>
+                    ) : (
+                      <div className="grid grid-cols-3 gap-2">
+                        {slots.map((slot) => (
+                          <button
+                            key={slot}
+                            type="button"
+                            onClick={() => setSelectedTime(slot)}
+                            dir="ltr"
+                            className={`rounded-sm py-2.5 text-sm font-semibold border transition-all duration-300 ${
+                              selectedTime === slot
+                                ? "bg-gold border-gold text-ink shadow-[0_0_20px_rgba(224,170,63,0.3)]"
+                                : "bg-ink/60 border-gold/20 text-ivory hover:border-gold/60"
+                            }`}
+                          >
+                            {slot}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 )}
-                <span>{loading ? t("confirmingButton") : t("confirmButton")}</span>
-              </button>
 
-              <p className="text-xs text-secondary-text text-center">
-                {t("consentText")}
-              </p>
-            </div>
-          )}
+                {error && (
+                  <p className="text-sm text-[#d46b6d] text-start border border-tertiary/30 bg-tertiary/10 rounded-sm px-4 py-2.5">
+                    {error}
+                  </p>
+                )}
+
+                <button
+                  type="button"
+                  onClick={handleConfirm}
+                  disabled={loading || !selectedDate || !selectedTime}
+                  className="flex items-center justify-center gap-2 bg-gold text-ink font-bold text-base tracking-wide py-3.5 rounded-sm shadow-[0_0_28px_rgba(224,170,63,0.2)] hover:shadow-[0_0_40px_rgba(224,170,63,0.4)] hover:bg-gold-light transition-all duration-400 disabled:opacity-50 disabled:cursor-not-allowed mt-1"
+                >
+                  {loading ? (
+                    <Loader2 size={20} className="animate-spin" />
+                  ) : (
+                    <CalendarDays size={20} />
+                  )}
+                  <span>{loading ? t("confirmingButton") : t("confirmButton")}</span>
+                </button>
+
+                <p className="text-xs text-mist/80 text-center leading-5">
+                  {t("consentText")}
+                </p>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>

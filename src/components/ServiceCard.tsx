@@ -17,42 +17,29 @@ export default function ServiceCard({
   detailsLabel,
 }: ServiceCardProps) {
   return (
-    <div className="bg-white border border-primary/30 rounded-xl flex flex-col gap-0 lg:gap-5 lg:p-8 p-0 overflow-hidden">
-      {/* Mobile layout */}
-      <div className="flex lg:hidden items-start gap-4 justify-end px-6 py-4">
-        <div className="bg-navy-bg p-2 rounded-lg shrink-0">
-          <Icon size={24} className="text-primary" />
-        </div>
-        <div className="flex flex-col gap-2 flex-1">
-          <h3 className="text-lg font-bold text-primary leading-6.5 text-start">
-            {title}
-          </h3>
-          <p className="text-sm text-secondary-text leading-5.5 text-start">
-            {description}
-          </p>
-        </div>
+    <Link
+      href={href}
+      className="group relative bg-navy/40 hairline rounded-sm p-7 lg:p-9 flex flex-col gap-5 overflow-hidden transition-all duration-500 hover:border-gold/50 hover:bg-navy/70 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-16px_rgba(0,0,0,0.6)]"
+    >
+      {/* Gold sheen on hover */}
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+      <div className="w-14 h-14 rounded-sm border border-gold/30 bg-gold/5 flex items-center justify-center group-hover:border-gold/70 group-hover:bg-gold/10 transition-all duration-500">
+        <Icon size={26} className="text-gold" />
       </div>
 
-      {/* Desktop layout */}
-      <div className="hidden lg:flex flex-col gap-5 ">
-        <div className="bg-navy-bg p-3 rounded-xl w-fit">
-          <Icon size={28} className="text-primary" />
-        </div>
+      <h3 className="font-display text-xl lg:text-[24px] font-bold text-ivory leading-snug tracking-wide text-start">
+        {title}
+      </h3>
 
-        <h3 className="text-[26px] font-bold text-primary leading-9 text-start w-full">
-          {title}
-        </h3>
-        <p className="text-base text-secondary-text leading-7 text-start w-full">
-          {description}
-        </p>
-        <Link
-          href={href}
-          className="flex items-center gap-2 text-secondary font-bold text-base leading-5 hover:opacity-80 transition-opacity"
-        >
-          <ArrowLeft size={24} />
-          <span>{detailsLabel}</span>
-        </Link>
-      </div>
-    </div>
+      <p className="text-[15px] text-mist leading-7 text-start flex-1">
+        {description}
+      </p>
+
+      <span className="flex items-center gap-2 text-gold font-bold text-sm tracking-wide group-hover:gap-3 transition-all duration-300">
+        <span>{detailsLabel}</span>
+        <ArrowLeft size={18} className="ltr:rotate-180" />
+      </span>
+    </Link>
   );
 }
