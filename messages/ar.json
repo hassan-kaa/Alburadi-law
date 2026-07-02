@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "title": "مكتب عبدالله البرادي للمحاماة والاستشارات القانونية",
+    "description": "نقدم حلولاً قانونية متكاملة تضمن حماية حقوقكم ومصالحكم بأعلى معايير المهنية والاحترافية العالمية.",
+    "shortTitle": "مكتب البرادي"
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "about": "من نحن",
+    "services": "خدماتنا",
+    "blog": "المدونة",
+    "contact": "تواصل معنا",
+    "bookButton": "احجز استشارة"
+  },
+  "hero": {
+    "bookButton": "احجز استشارة",
+    "servicesButton": "خدماتنا",
+    "bookNow": "احجز الآن"
+  },
+  "sections": {
+    "servicesTitle": "خدماتنا القانونية",
+    "servicesGridTitle": "تخصصاتنا القانونية",
+    "statsTitle": "أرقام وإحصائيات",
+    "testimonialsTitle": "ماذا يقول عملاؤنا",
+    "teamTitle": "فريقنا القانوني",
+    "valuesTitle": "رسالتنا ورؤيتنا",
+    "workStepsTitle": "خطوات العمل",
+    "viewAll": "عرض الكل"
+  },
+  "stats": {
+    "experience": "سنوات من الخبرة",
+    "cases": "قضية ناجحة",
+    "clients": "عميل راضِ",
+    "specialties": "تخصصات قانونية"
+  },
+  "cta": {
+    "heading": "هل لديك استفسار قانوني؟",
+    "subtitle": "نحن هنا لمساعدتك وتقديم المشورة القانونية الصحيحة لموقفك.",
+    "button": "احجز استشارة الآن"
+  },
+  "breadcrumb": {
+    "home": "الرئيسية"
+  },
+  "about": {
+    "badge": "من نحن"
+  },
+  "services": {
+    "badge": "خدماتنا القانونية",
+    "pageTitle": "حلول قانونية متكاملة لكل احتياج",
+    "pageSubtitle": "نغطي طيفاً واسعاً من التخصصات القانونية لضمان حماية حقوقكم في كل المجالات.",
+    "detailsLink": "تفاصيل الخدمة",
+    "problemHeading": "شرح المشكلة",
+    "solutionHeading": "الحل القانوني",
+    "ctaNeedHelp": "هل تحتاج مساعدة في",
+    "ctaSubtitle": "تواصل معنا الآن للحصول على استشارة قانونية متخصصة في هذا المجال."
+  },
+  "blog": {
+    "badge": "المدونة القانونية",
+    "pageTitle": "مقالات ومستجدات قانونية",
+    "pageSubtitle": "أحدث المقالات والتحليلات القانونية من فريق مكتب عبدالله البرادي للمحاماة.",
+    "emptyTitle": "لا توجد مقالات بعد",
+    "emptySubtitle": "سيتم نشر المقالات القانونية قريباً. تابعونا!",
+    "readMore": "اقرأ المزيد ←",
+    "contentPending": "محتوى المقال قيد الإعداد.",
+    "ctaHeading": "هل تحتاج استشارة قانونية؟",
+    "ctaSubtitle": "فريقنا جاهز لمساعدتك — تواصل معنا الآن."
+  },
+  "contact": {
+    "badge": "تواصل معنا",
+    "pageTitle": "نحن هنا لمساعدتك",
+    "pageSubtitle": "تواصل مع فريقنا القانوني للحصول على استشارة متخصصة أو للاستفسار عن خدماتنا.",
+    "infoHeading": "معلومات التواصل",
+    "infoSubtitle": "يسعدنا استقبال استفساراتكم وطلباتكم في أي وقت خلال ساعات العمل الرسمية. يمكنكم التواصل معنا عبر أي من القنوات التالية.",
+    "addressLabel": "العنوان",
+    "phoneLabel": "الهاتف",
+    "emailLabel": "البريد الإلكتروني",
+    "hoursLabel": "ساعات العمل"
+  },
+  "contactForm": {
+    "heading": "أرسل رسالتك",
+    "nameLabel": "الاسم الكامل",
+    "namePlaceholder": "أدخل اسمك الكامل",
+    "phoneLabel": "رقم الهاتف",
+    "serviceLabel": "نوع الاستشارة",
+    "servicePlaceholder": "اختر نوع الاستشارة",
+    "serviceOther": "أخرى",
+    "messageLabel": "تفاصيل الاستشارة",
+    "messagePlaceholder": "اكتب تفاصيل استشارتك أو استفسارك هنا...",
+    "submitButton": "إرسال الطلب",
+    "submittingButton": "جارٍ الإرسال...",
+    "successTitle": "تم إرسال طلبك بنجاح!",
+    "successSubtitle": "سيتواصل معك أحد مستشارينا القانونيين في أقرب وقت خلال ساعات العمل."
+  },
+  "booking": {
+    "title": "احجز استشارة قانونية",
+    "step1Subtitle": "الخطوة 1 من 2: بياناتك",
+    "step2Subtitle": "الخطوة 2 من 2: اختر الموعد",
+    "confirmedSubtitle": "تم التأكيد",
+    "nameLabel": "الاسم الكامل",
+    "namePlaceholder": "أدخل اسمك الكامل",
+    "phoneLabel": "رقم الهاتف",
+    "emailLabel": "البريد الإلكتروني (اختياري)",
+    "emailPlaceholder": "لتلقي تأكيد الموعد",
+    "serviceLabel": "نوع الاستشارة",
+    "servicePlaceholder": "اختر نوع الاستشارة",
+    "messageLabel": "تفاصيل الاستشارة",
+    "messagePlaceholder": "اكتب تفاصيل موقفك القانوني هنا...",
+    "nextButton": "التالي: اختيار الموعد",
+    "chooseDateLabel": "اختر اليوم",
+    "chooseTimeLabel": "اختر الوقت",
+    "noSlotsMessage": "لا توجد مواعيد متاحة في هذا اليوم، جرّب يوماً آخر.",
+    "confirmButton": "تأكيد الحجز",
+    "confirmingButton": "جارٍ التأكيد...",
+    "consentText": "بتأكيد هذا الحجز، أنت توافق على التواصل معك من قبل فريقنا القانوني.",
+    "successTitle": "تم تأكيد موعدك!",
+    "successSubtitle": "سنكون بانتظارك. تم إرسال تفاصيل الموعد إلى بريدك الإلكتروني إن قمت بإدخاله.",
+    "closeButton": "حسناً",
+    "genericError": "حدث خطأ غير متوقع."
+  },
+  "footer": {
+    "brandName": "عبدالله البرادي",
+    "brandTagline": "محامون ومستشارون",
+    "quickLinksTitle": "روابط سريعة",
+    "servicesTitle": "خدماتنا",
+    "contactTitle": "تواصل معنا",
+    "termsOfUse": "شروط الاستخدام",
+    "privacyPolicy": "سياسة الخصوصية",
+    "copyright": "مكتب عبد الله البرادي للمحاماة. جميع الحقوق محفوظة."
+  },
+  "languageSwitcher": {
+    "label": "English"
+  }
+}

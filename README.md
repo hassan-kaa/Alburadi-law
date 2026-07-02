@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Al-Buradi Law — Website
 
-## Getting Started
+A bilingual (Arabic/English), CMS-driven marketing site with live appointment booking for Abdullah Al-Buradi Law Firm.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router) + React 19 + TypeScript
+- **Tailwind CSS v4**
+- **Sanity** — content management (services, team, testimonials, blog, site settings, homepage/about copy)
+- **Supabase (Postgres)** — appointment booking and availability, with a DB-level unique constraint preventing double-booking
+- **Resend** — booking confirmation and staff notification emails
+- **next-intl** — `/ar` and `/en` locale routing (Arabic is RTL, English is LTR)
+
+## Getting started
 
 ```bash
+npm install
+cp .env.local.example .env.local   # fill in the values below
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) — it redirects to `/ar` by default.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+See `.env.local.example` for the full list and where to find each value. In short:
 
-## Learn More
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` / `NEXT_PUBLIC_SANITY_DATASET` / `NEXT_PUBLIC_SANITY_API_VERSION` | Sanity project connection |
+| `SANITY_WRITE_TOKEN` | Lets the contact form write inquiries into Sanity |
+| `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` | Booking database (server-only, never exposed to the client) |
+| `RESEND_API_KEY` / `RESEND_FROM_EMAIL` / `STAFF_NOTIFICATION_EMAIL` | Booking email notifications |
 
-To learn more about Next.js, take a look at the following resources:
+### Sanity Studio
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The CMS is embedded at `/studio` — no separate deployment needed. Content editors manage services, team members, testimonials, blog posts, and site-wide settings (contact info, homepage/about copy) there, each with Arabic and English fields.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Booking database
 
-## Deploy on Vercel
+Apply `supabase/schema.sql` once in the Supabase SQL editor to create the `appointments`, `business_hours`, `blocked_dates`, and `services_lookup` tables (with seed data for weekly hours and service durations).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  app/
+    [locale]/        # all public-facing routes (ar/en)
+    actions/          # server actions (booking, availability, contact form)
+    studio/           # embedded Sanity Studio (not locale-routed)
+  components/         # UI components
+  sanity/             # Sanity client, schema types, GROQ queries
+  i18n/               # next-intl routing/navigation config
+  lib/                # shared helpers (icons, locale picking, Supabase/Resend clients)
+messages/              # ar.json / en.json UI translation dictionaries
+supabase/schema.sql    # booking database schema
+```
+
+## Scripts
+
+- `npm run dev` — start the dev server
+- `npm run build` — production build
+- `npm run lint` — ESLint

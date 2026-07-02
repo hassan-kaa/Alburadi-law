@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "title": "Abdullah Al-Buradi Law Firm & Legal Consultancy",
+    "description": "We provide comprehensive legal solutions that safeguard your rights and interests to the highest standards of professionalism.",
+    "shortTitle": "Al-Buradi Law"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "blog": "Blog",
+    "contact": "Contact",
+    "bookButton": "Book a Consultation"
+  },
+  "hero": {
+    "bookButton": "Book a Consultation",
+    "servicesButton": "Our Services",
+    "bookNow": "Book Now"
+  },
+  "sections": {
+    "servicesTitle": "Our Legal Services",
+    "servicesGridTitle": "Our Practice Areas",
+    "statsTitle": "By the Numbers",
+    "testimonialsTitle": "What Our Clients Say",
+    "teamTitle": "Our Legal Team",
+    "valuesTitle": "Our Mission & Vision",
+    "workStepsTitle": "How We Work",
+    "viewAll": "View All"
+  },
+  "stats": {
+    "experience": "Years of Experience",
+    "cases": "Successful Cases",
+    "clients": "Satisfied Clients",
+    "specialties": "Legal Specialties"
+  },
+  "cta": {
+    "heading": "Have a Legal Question?",
+    "subtitle": "We're here to help and provide the right legal guidance for your situation.",
+    "button": "Book a Consultation Now"
+  },
+  "breadcrumb": {
+    "home": "Home"
+  },
+  "about": {
+    "badge": "About Us"
+  },
+  "services": {
+    "badge": "Our Legal Services",
+    "pageTitle": "Comprehensive Legal Solutions for Every Need",
+    "pageSubtitle": "We cover a wide range of legal specialties to ensure your rights are protected across every domain.",
+    "detailsLink": "Service Details",
+    "problemHeading": "The Challenge",
+    "solutionHeading": "Our Legal Solution",
+    "ctaNeedHelp": "Need help with",
+    "ctaSubtitle": "Get in touch now for specialized legal consultation in this area."
+  },
+  "blog": {
+    "badge": "Legal Blog",
+    "pageTitle": "Legal Articles & Insights",
+    "pageSubtitle": "The latest legal articles and analysis from the Abdullah Al-Buradi Law Firm team.",
+    "emptyTitle": "No Articles Yet",
+    "emptySubtitle": "Legal articles will be published soon. Stay tuned!",
+    "readMore": "Read More ←",
+    "contentPending": "Article content is being prepared.",
+    "ctaHeading": "Need Legal Advice?",
+    "ctaSubtitle": "Our team is ready to help — get in touch now."
+  },
+  "contact": {
+    "badge": "Contact Us",
+    "pageTitle": "We're Here to Help",
+    "pageSubtitle": "Reach out to our legal team for a specialized consultation or to ask about our services.",
+    "infoHeading": "Contact Information",
+    "infoSubtitle": "We're happy to receive your inquiries and requests at any time during official working hours. Reach us through any of the channels below.",
+    "addressLabel": "Address",
+    "phoneLabel": "Phone",
+    "emailLabel": "Email",
+    "hoursLabel": "Working Hours"
+  },
+  "contactForm": {
+    "heading": "Send Us a Message",
+    "nameLabel": "Full Name",
+    "namePlaceholder": "Enter your full name",
+    "phoneLabel": "Phone Number",
+    "serviceLabel": "Consultation Type",
+    "servicePlaceholder": "Select consultation type",
+    "serviceOther": "Other",
+    "messageLabel": "Consultation Details",
+    "messagePlaceholder": "Describe your legal matter here...",
+    "submitButton": "Send Request",
+    "submittingButton": "Sending...",
+    "successTitle": "Your request has been sent!",
+    "successSubtitle": "One of our legal consultants will reach out to you soon during working hours."
+  },
+  "booking": {
+    "title": "Book a Legal Consultation",
+    "step1Subtitle": "Step 1 of 2: Your Details",
+    "step2Subtitle": "Step 2 of 2: Choose a Time",
+    "confirmedSubtitle": "Confirmed",
+    "nameLabel": "Full Name",
+    "namePlaceholder": "Enter your full name",
+    "phoneLabel": "Phone Number",
+    "emailLabel": "Email (optional)",
+    "emailPlaceholder": "To receive appointment confirmation",
+    "serviceLabel": "Consultation Type",
+    "servicePlaceholder": "Select consultation type",
+    "messageLabel": "Consultation Details",
+    "messagePlaceholder": "Describe your legal matter here...",
+    "nextButton": "Next: Choose a Time",
+    "chooseDateLabel": "Choose a Day",
+    "chooseTimeLabel": "Choose a Time",
+    "noSlotsMessage": "No available slots on this day, try another one.",
+    "confirmButton": "Confirm Booking",
+    "confirmingButton": "Confirming...",
+    "consentText": "By confirming this booking, you agree to be contacted by our legal team.",
+    "successTitle": "Your appointment is confirmed!",
+    "successSubtitle": "We'll be expecting you. Appointment details were sent to your email if you provided one.",
+    "closeButton": "OK",
+    "genericError": "Something went wrong."
+  },
+  "footer": {
+    "brandName": "Abdullah Al-Buradi",
+    "brandTagline": "Attorneys & Legal Consultants",
+    "quickLinksTitle": "Quick Links",
+    "servicesTitle": "Our Services",
+    "contactTitle": "Contact Us",
+    "termsOfUse": "Terms of Use",
+    "privacyPolicy": "Privacy Policy",
+    "copyright": "Abdullah Al-Buradi Law Firm. All rights reserved."
+  },
+  "languageSwitcher": {
+    "label": "العربية"
+  }
+}
